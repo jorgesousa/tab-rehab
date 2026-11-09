@@ -6,7 +6,7 @@ Tab Rehab is a free Chrome extension for chronic tab hoarders. It helps you clos
 
 ![Tab Rehab dashboard: open tabs grouped by site](docs/shot-open-tabs.jpg)
 
-**Website:** https://jorgesousa.github.io/tab-rehab/
+**Website:** https://jorgesousa.github.io/tab-rehab/ · **[Chrome Web Store](https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng)**
 
 ## Why
 
@@ -37,16 +37,13 @@ People don't keep hundreds of tabs open because of clutter. They keep them becau
 
 ## Install
 
-Tab Rehab is in review on the Chrome Web Store. Until it's there, load it in developer mode:
+**[Add Tab Rehab to Chrome](https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng)** from the Chrome Web Store. Free, no account. Then pin the icon and click it, or press `Alt`+`Shift`+`T`.
 
-1. Download [`tab-rehab.zip`](docs/tab-rehab.zip) (or clone this repo) and unzip it somewhere you'll keep.
-2. Open `chrome://extensions` and switch on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `tab-rehab` folder (or the `extension` folder if you cloned the repo).
-4. Pin the icon, then click it or press `Alt`+`Shift`+`T`.
+It also installs from the Chrome Web Store in Edge, Brave and Arc. Using several Chrome profiles? Install it in each one: Chrome keeps profiles separate. Updates arrive automatically.
 
-Using several Chrome profiles? Install it in each one: Chrome keeps profiles separate.
+**Moving from the unpacked (zip) version?** Export your data from the old dashboard, install from the store, Import it there, then remove the old copy in `chrome://extensions`.
 
-**Updating:** replace the files in the same folder, then click the reload arrow on Tab Rehab in `chrome://extensions`. Your parked tabs and to-dos stay.
+**Developers:** clone the repo, open `chrome://extensions`, switch on Developer mode, click **Load unpacked** and choose the `extension` folder.
 
 ## Privacy
 
@@ -66,7 +63,8 @@ Nothing leaves your laptop. No accounts, no servers, no analytics, no tracking. 
 
 ```
 extension/   the Chrome extension (Manifest V3, plain HTML/CSS/JS, no build step)
-docs/        the website, served by GitHub Pages, plus tab-rehab.zip for download
+docs/        the website, served by GitHub Pages
+store/       Chrome Web Store listing text and images
 ROADMAP.md   research, decisions and what's coming next
 ```
 
