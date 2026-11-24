@@ -158,11 +158,60 @@ async function restoreItems(items) {
 // ---------- actions ----------
 // Tabs can vanish between render and click (closed in Chrome a moment ago). Chrome rejects a whole
 // batch if one id is gone, so fall back to one by one and quietly skip the missing ones.
-async function removeTabs(ids) {
+// While Chrome closes a big batch the page would otherwise sit still for seconds. So: rows fade at once,
+// a progress bar shows up if it takes more than a moment, and tabs go in small chunks so the count moves.
+const BUSY_LINES = {
+  close: [n => `It's not you. It's ${n} of you.`, () => 'Deep breaths. Nothing is lost.', () => 'Still going. You really had a lot of these.'],
+  park: [n => `Packing ${n} tabs into storage…`, () => 'Labelling the boxes.', () => 'Still going. You really had a lot of these.']
+};
+let busyTimer;
+function busyStart(ids, kind, label) {
+  S.leaving = new Set(ids); markLeaving();
+  document.body.classList.add('busy');
+  clearTimeout(busyTimer);
+  busyTimer = setTimeout(() => {
+    const el = $('#busy'); el.hidden = false;
+    $('#busy-title').textContent = label;
+    busyProgress(0, ids.length, kind);
+  }, 400);
+}
+function busyProgress(done, total, kind) {
+  const el = $('#busy'); if (el.hidden) return;
+  const lines = BUSY_LINES[kind] || BUSY_LINES.close;
+  const pct = total ? done / total : 0;
+  $('#busy-line').textContent = (pct < .5 ? lines[0] : total > 60 && pct > .7 ? lines[2] : lines[1])(total);
+  $('#busy-fill').style.width = Math.round(pct * 100) + '%';
+  $('#busy-n').textContent = `${done} / ${total}`;
+}
+function busyEnd() {
+  clearTimeout(busyTimer);
+  S.leaving = null; $('#busy').hidden = true;
+  document.body.classList.remove('busy');
+}
+function markLeaving() {
+  if (!S.leaving) return;
+  document.querySelectorAll('#view [data-tab]').forEach(r => r.classList.toggle('leaving', S.leaving.has(+r.dataset.tab)));
+}
+
+// Tabs can vanish between render and click (closed in Chrome a moment ago). Chrome rejects a whole
+// batch if one id is gone, so fall back to one by one and quietly skip the missing ones.
+async function removeTabs(ids, kind = 'close', label) {
   ids = [].concat(ids).filter(id => id > 0);
   if (!ids.length) return;
-  try { await chrome.tabs.remove(ids); }
-  catch { await Promise.all(ids.map(id => chrome.tabs.remove(id).catch(() => {}))); }
+  busyStart(ids, kind, label || `Closing ${ids.length} tab${ids.length > 1 ? 's' : ''}…`);
+  try {
+    const CHUNK = 10;
+    for (let i = 0; i < ids.length; i += CHUNK) {
+      const part = ids.slice(i, i + CHUNK);
+      try { await chrome.tabs.remove(part); }
+      catch { await Promise.all(part.map(id => chrome.tabs.remove(id).catch(() => {}))); }
+      busyProgress(Math.min(i + CHUNK, ids.length), ids.length, kind);
+    }
+  } finally { busyEnd(); }
+}
+function groupLabel(tabs) {
+  const hs = new Set(tabs.map(t => host(t.url)));
+  return hs.size === 1 ? [...hs][0] : null;
 }
 async function closeTabs(tabs, verb = 'Closed') {
   if (!tabs.length) return;
@@ -170,7 +219,8 @@ async function closeTabs(tabs, verb = 'Closed') {
   const entries = tabs.filter(t => isJunk(t) !== 'empty tab').map(t => ({ title: t.title, url: t.url, closedAt: Date.now(), windowId: t.windowId, index: t.index, boot }));
   const { closedLog = [] } = await chrome.storage.local.get('closedLog');
   await save({ closedLog: [...entries, ...closedLog].slice(0, 1000) });
-  await removeTabs(tabs.map(t => t.id));
+  const g = groupLabel(tabs);
+  await removeTabs(tabs.map(t => t.id), 'close', g && tabs.length > 1 ? `Breaking up with ${g}.` : null);
   await track('closed', tabs.length);
   tabs.forEach(t => S.sel.delete(t.id));
   toast(`${verb} ${tabs.length} tab${tabs.length > 1 ? 's' : ''}. Nothing is lost.`, 'Undo', async () => {
@@ -190,7 +240,7 @@ async function parkTabs(tabs, name) {
   };
   const { sessions = [] } = await chrome.storage.local.get('sessions');
   await save({ sessions: [session, ...sessions] });
-  await removeTabs(tabs.map(t => t.id));
+  await removeTabs(tabs.map(t => t.id), 'park', `Parking ${tabs.length} tab${tabs.length > 1 ? 's' : ''}…`);
   await track('parked', tabs.length);
   tabs.forEach(t => S.sel.delete(t.id));
   toast(`Parked ${tabs.length} tab${tabs.length > 1 ? 's' : ''} in "${session.name}".`, 'Undo', async () => {
@@ -446,17 +496,13 @@ function renderTabs(tabs, dup) {
     if (roast) html += `<div class="roast"><span class="roast-i">🏘️</span><span class="roast-t">${roast}</span><button class="primary" data-a="merge-all">Merge into one window</button></div>`;
     html += info.wins.filter(w => shown.some(t => t.windowId === w.id)).map(w => {
       const ts = shown.filter(t => t.windowId === w.id);
-      const active = ts.find(t => t.active);
-      const hosts = new Map(); ts.forEach(t => { const h = host(t.url); hosts.set(h, (hosts.get(h) || 0) + 1); });
-      const top = [...hosts].sort((a, b) => b[1] - a[1])[0];
-      const name = active && active.title ? active.title.slice(0, 40) : top ? 'mostly ' + top[0] : '';
       const isMain = info.main && w.id === info.main.id;
       const tags = [];
       if (!isMain && !w.incognito && w.tabs.length === 1) tags.push(`<span class="b warn">a whole window for one tab</span><button data-a="win-move" data-w="${w.id}">Move to Window ${mainNo}</button>`);
       else if (!isMain && !w.incognito && w.tabs.length === 2) tags.push(`<span class="b warn">lonely window</span><button data-a="win-move" data-w="${w.id}">Move to Window ${mainNo}</button>`);
       if (w.tabs.length > 50) tags.push('<span class="b">doing the heavy lifting</span>');
       if (isForgotten(w)) tags.push(`<span class="b danger">haven't been here in a week</span><button data-a="gpark">Park this window</button>`);
-      return groupBlock('win:' + w.id, `Window ${info.num.get(w.id)}${name ? ' · ' + name : ''}`, ts, dup.ids, null, tags.length ? `<span class="wtags">${tags.join('')}</span>` : '');
+      return groupBlock('win:' + w.id, `Window ${info.num.get(w.id)}`, ts, dup.ids, null, tags.length ? `<span class="wtags">${tags.join('')}</span>` : '');
     }).join('');
   }
   return [tb, html];
@@ -821,6 +867,7 @@ function render() {
   const scroll = window.scrollY;
   $('#view').innerHTML = html;
   window.scrollTo(0, scroll);
+  markLeaving();
   $('#bulk').hidden = !S.sel.size;
   $('#bulk-n').textContent = `${S.sel.size} selected`;
   document.title = `Tab Rehab (${tabs.length})`;

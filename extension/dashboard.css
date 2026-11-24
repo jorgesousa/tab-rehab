@@ -209,3 +209,17 @@ nav a.cta-2.on { background: var(--brand-soft); border-color: var(--brand); }
 .hall-row .rank { width: 28px; text-align: center; font-size: 20px; font-weight: 700; color: var(--muted); flex: none; }
 .hall-row .meta i { font-style: italic; }
 .hall-acts { display: flex; gap: 6px; flex: none; }
+
+/* closing / parking in progress */
+.row.leaving { opacity: .38; pointer-events: none; transition: opacity .15s; }
+.row.leaving::after { content: ""; width: 14px; height: 14px; flex: none; border: 2px solid var(--line); border-top-color: var(--danger); border-radius: 50%; animation: spin .7s linear infinite; }
+body.busy #view button, body.busy #toolbar button, body.busy #bulk button { pointer-events: none; opacity: .6; }
+.busy-bar { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); z-index: 50; width: min(720px, calc(100vw - 32px)); display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--brand-soft); border: 1px solid var(--brand); border-radius: var(--radius); box-shadow: var(--shadow); }
+.busy-bar[hidden] { display: none; }
+.busy-txt { flex: 1; min-width: 0; } .busy-txt i { color: var(--muted); }
+.busy-track { flex: 0 0 200px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+#busy-fill { height: 100%; width: 0; background: var(--brand); transition: width .2s; }
+#busy-n { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 56px; text-align: right; }
+.spin { width: 16px; height: 16px; flex: none; border: 2px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin, .row.leaving::after { animation-duration: 2s; } }

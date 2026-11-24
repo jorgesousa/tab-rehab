@@ -27,6 +27,7 @@ People don't keep hundreds of tabs open because of clutter. They keep them becau
 - **Recovery:** are you getting better, was it safe to let go, did you do the things you kept tabs open for, and what's still hiding in your parked lists.
 - **Relapse alerts:** one gentle nudge when you start climbing back above your best. Quiet hours, weekends off, pause any time.
 - **Windows:** spot lonely and forgotten windows and merge them into one, with undo.
+- **No silent waits:** closing or parking a big batch shows a progress bar, so you know it's working.
 - **Park & restore:** save tabs to named lists and restore them later, back in their original windows.
 - **Snooze:** close a tab now and have it reopen tonight, tomorrow, at the weekend or next Monday.
 - **To-dos with reminders**, as Chrome notifications.
