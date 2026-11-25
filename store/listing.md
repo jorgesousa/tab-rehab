@@ -24,11 +24,16 @@ WHAT IT DOES
 • Snooze: close a tab now and have it reopen by itself tonight, tomorrow or next week.
 • To-dos: turn "I kept this open so I don't forget" into a note with a reminder.
 • Bookmarks: save tabs worth keeping for good, in the folder you choose.
+• Hall of Shame: your 5 longest-ignored tabs, ranked and roasted.
+• Relapse alerts: one gentle nudge when you climb back up, measured against your own best. Quiet hours, easy to pause.
+• Windows: spot lonely and forgotten windows and merge them into one.
+• Right-click any tab (or several) to park it, turn it into a to-do or snooze it.
 • Recovery: your own progress. "You started at 347. Today: 41." and "You've let go of 812 tabs. You needed 6 back."
 • Tab count on the toolbar icon (green, amber, red), right-click to park or save as to-do, Alt+Shift+T to open.
 
 SAFETY NET
 • Undo after every close, park or to-do.
+• A progress bar on big closes, so you always know it's working.
 • "Recently closed" log of everything Tab Rehab closed.
 • Asks before parking more than 10 tabs.
 • Export and import a JSON backup any time.
@@ -36,7 +41,7 @@ SAFETY NET
 PRIVACY
 What happens in rehab stays in rehab. Everything is stored on your device. No accounts, no servers, no analytics, no telemetry. Tab Rehab never sends your tabs, URLs or anything else anywhere.
 
-Works in Chrome, Edge, Brave and Arc. Free and open source: github.com/jorgesousa/tab-rehab
+Works in Chrome, Edge, Brave, Arc and Firefox. Free and open source: github.com/jorgesousa/tab-rehab
 
 Built by Jorge Sousa.
 

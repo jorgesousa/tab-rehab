@@ -19,7 +19,16 @@ function host(url) {
   catch { return 'other'; }
 }
 function norm(url) { try { const u = new URL(url); u.hash = ''; return u.href; } catch { return url; } }
-function fav(url) { return `${location.origin}/_favicon/?pageUrl=${encodeURIComponent(url || '')}&size=32`; }
+// Chrome serves cached favicons to extensions via /_favicon/. Firefox has no such thing, so there we
+// reuse the icon an open tab of the same site already has, or fall back to a plain globe. No network.
+const IS_FIREFOX = location.protocol === 'moz-extension:';
+const GLOBE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#9b98b0" stroke-width="1.3"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="#9b98b0" stroke-width="1.1"/></svg>');
+function fav(url) {
+  if (!IS_FIREFOX) return `${location.origin}/_favicon/?pageUrl=${encodeURIComponent(url || '')}&size=32`;
+  const h = host(url || ''), t = h && S.tabs.find(x => x.favIconUrl && host(x.url) === h && /^(data:|https?:)/.test(x.favIconUrl));
+  return t ? t.favIconUrl : GLOBE;
+}
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.src !== GLOBE) e.target.src = GLOBE; }, true);
 function ago(ts) {
   if (!ts) return 'unknown';
   const m = (Date.now() - ts) / 6e4;
@@ -831,7 +840,7 @@ function renderRecovery() {
 
 // ---------- What's new (shown once after an update, never as a pop-up) ----------
 const WHATS_NEW = {
-  '0.4.0': { title: 'New: Relapse alerts', text: 'One gentle nudge when you start climbing back up, measured against your own best. Never in quiet hours, easy to pause.', view: 'settings', cta: 'Set them up' },
+  '0.4.0': { title: 'New: the Hall of Shame, relapse alerts and more', text: 'Your 5 longest-ignored tabs, ranked and roasted (in Stale). One gentle nudge when you start climbing back up. Merge lonely windows, a Recently closed list, right-click any tab to park it, and a progress bar so big closes never leave you wondering.', view: 'stale', cta: 'Meet the Hall of Shame' },
   '0.3.0': { title: 'New: Recovery', text: 'See how far you\'ve come, and how many of the tabs you let go you ever needed back. (Spoiler: almost none.)', view: 'recovery', cta: 'Open Recovery' }
 };
 function renderWhatsNew() {

@@ -1,3 +1,4 @@
+const IS_FIREFOX = chrome.runtime.getURL('').startsWith('moz-extension:');
 // Tab Rehab — background service worker
 const DASH_URL = chrome.runtime.getURL('dashboard.html');
 const DAY = 24 * 60 * 60 * 1000;
@@ -82,7 +83,8 @@ function showNudge(n, r, preview = false) {
   // Same id = Chrome silently updates the old one; clear first so it pops up again.
   chrome.notifications.clear('relapse', () => chrome.notifications.create('relapse', {
     type: 'basic', iconUrl: 'icons/icon128.png', title: t.title, message: t.message, priority: 1,
-    buttons: [{ title: 'Start session' }, { title: 'Later today' }]
+    // Firefox has no notification buttons (and rejects the field): there a click starts the session.
+    ...(IS_FIREFOX ? {} : { buttons: [{ title: 'Start session' }, { title: 'Later today' }] })
   }));
 }
 async function maybeNudge(n, r, settings) {
@@ -328,7 +330,7 @@ chrome.alarms.onAlarm.addListener(async alarm => {
   }
 });
 
-chrome.notifications.onButtonClicked.addListener((id, i) => {
+chrome.notifications.onButtonClicked?.addListener((id, i) => {
   if (id !== 'relapse') return;
   chrome.notifications.clear(id);
   return i === 0 ? openDashboard('#rehab') : laterToday();

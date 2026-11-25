@@ -39,6 +39,7 @@ People hoard tabs out of **fear of loss** and because **tabs act as a hidden to-
 - **Window roast:** a banner from 4 windows ("floor plan") and 7 ("neighbourhood") with "Merge into one window", per-window tags (lonely window, forgotten for a week), and a Lonely windows section in Quick wins. All undoable. Window groups are just "Window 1, 2…" (guessed names were often wrong).
 - **Progress while closing:** rows fade with a spinner the moment you confirm, and a progress bar with a line ("Breaking up with instagram.com. It's not you. It's 49 of you.") appears when a big close or park takes more than a moment.
 - **Recently closed** as its own view, grouped by day.
+- **Firefox build:** same code, `./build.sh` makes a Chrome/Edge zip and a Firefox zip (background script instead of service worker, gecko id, local favicons, no notification buttons). Listing in `store/amo-listing.md`.
 - **Tab-strip right-click menu:** Park, Turn into to-dos, Snooze until tomorrow 9:00, for one tab or every highlighted tab (Chrome 150+).
 - **Settings view** (relapse alerts, tidying, export and import), Recovery reached from the health card in the sidebar, "What's new" banner after updates, sticky header shadow.
 
