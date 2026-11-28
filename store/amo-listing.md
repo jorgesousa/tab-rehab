@@ -19,6 +19,7 @@ Recovery for chronic tab hoarders. See every tab, close or park them safely with
 **Tags:** tabs, tab manager, productivity, focus, to-do
 **Homepage:** https://jorgesousa.github.io/tab-rehab/
 **Support site:** https://github.com/jorgesousa/tab-rehab/issues
+**License:** MIT (LICENSE in the repo)
 **Privacy policy:** https://jorgesousa.github.io/tab-rehab/privacy.html
 
 **Description:**

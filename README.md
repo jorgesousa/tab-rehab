@@ -77,3 +77,7 @@ Page previews, one view across Chrome profiles, auto-backup, a weekly check-in a
 ---
 
 Built by [Jorge Sousa](https://github.com/jorgesousa).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
