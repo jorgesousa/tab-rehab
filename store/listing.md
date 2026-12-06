@@ -11,7 +11,7 @@ Copy-paste source for the Developer Dashboard. Keep in sync with the extension.
 
 Hi. I have 347 tabs open.
 
-If that sounds familiar, welcome. Tab Rehab is recovery for chronic tab hoarders. One tab at a time.
+If that sounds familiar, welcome. Tab Rehab is a free, open-source tab manager for people with too many tabs: recovery for chronic tab hoarders, one tab at a time. A gentler OneTab alternative that never makes you lose a tab.
 
 You don't keep tabs open because you like clutter. You keep them because you're afraid of losing them, and because half of them are secretly a to-do list. Tab Rehab answers that fear: everything you close can be undone, parked, snoozed or turned into a to-do. Nothing gets lost.
 

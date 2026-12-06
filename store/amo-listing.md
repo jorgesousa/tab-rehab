@@ -13,7 +13,7 @@ Copy-paste source for addons.mozilla.org → Developer Hub → Submit a New Add-
 **Name:** Tab Rehab
 **URL slug:** tab-rehab
 **Summary (max 250 chars):**
-Recovery for chronic tab hoarders. See every tab, close or park them safely with undo, snooze them, turn them into to-dos, and watch your tab count go down. Everything stays on your device.
+Too many tabs? A free tab manager for chronic tab hoarders. Close, park or snooze tabs with undo, turn them into to-dos, and watch your tab count go down. Nothing leaves your device.
 
 **Categories:** Tabs · Productivity
 **Tags:** tabs, tab manager, productivity, focus, to-do
@@ -26,7 +26,7 @@ Recovery for chronic tab hoarders. See every tab, close or park them safely with
 
 Hi. I have 347 tabs open.
 
-If that sounds familiar, welcome. Tab Rehab is recovery for chronic tab hoarders. One tab at a time.
+If that sounds familiar, welcome. Tab Rehab is a free, open-source tab manager for people with too many tabs: recovery for chronic tab hoarders, one tab at a time. A gentler OneTab alternative that never makes you lose a tab.
 
 You don't keep tabs open because you like clutter. You keep them because you're afraid of losing them, and because half of them are secretly a to-do list. Tab Rehab answers that fear: everything you close can be undone, parked, snoozed or turned into a to-do. Nothing gets lost.
 
