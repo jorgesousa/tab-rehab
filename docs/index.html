@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tab Rehab · A Chrome extension for chronic tab hoarders</title>
+<title>Tab Rehab · A browser extension for chronic tab hoarders</title>
 <meta name="description" content="Tab Rehab is a free Chrome extension that helps you close tabs without losing anything: one tab at a time, with an undo for everything.">
 <meta property="og:title" content="Tab Rehab">
 <meta property="og:description" content="Hi. I have 347 tabs open. A free Chrome extension for chronic tab hoarders.">
@@ -344,6 +344,11 @@ footer .gh:hover { text-decoration: underline; }
 body { margin: 0; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
+.otherb { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.otherb a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.storebtns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-firefox { background: var(--bg); color: var(--ink); border-color: var(--line); }
+.btn-firefox:hover { border-color: var(--ink); }
 </style>
 </head>
 <body>
@@ -351,7 +356,7 @@ img { max-width: 100%; }
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Tab Rehab, back to top">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="badge" data-badge>10</span></span>
-      <span>Tab Rehab <small class="forchrome">for Chrome</small></span>
+      <span>Tab Rehab <small class="forchrome" data-browser-name>for Chrome</small></span>
     </a>
     <nav aria-label="Page sections">
       <a href="#why">Why</a><a href="#try">Try it</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#install">Install</a>
@@ -360,7 +365,7 @@ img { max-width: 100%; }
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
     </button>
-    <button type="button" class="btn btn-primary btn-small" data-download>Add to Chrome</button>
+    <button type="button" class="btn btn-primary btn-small" data-download><span data-browser-label>Add to Chrome</span></button>
   </div>
 </header>
 
@@ -368,17 +373,18 @@ img { max-width: 100%; }
   <!-- 1 · the problem -->
   <div class="wrap hero">
     <div>
-      <div class="extpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57c.47.47.7 1.09.7 1.7s-.23 1.24-.7 1.71l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.21c.45.17.86.5.93.97a.98.98 0 0 1-.28.84l-1.61 1.61a2.4 2.4 0 0 1-3.41 0l-1.57-1.57a1.03 1.03 0 0 0-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.47-.18.9-.53.97-1.02a1.03 1.03 0 0 0-.29-.88l-1.57-1.57a2.4 2.4 0 0 1 0-3.41L4.23 8.77c.24-.24.58-.35.92-.3.51.08.88.53 1.07 1.01a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.53a2.4 2.4 0 0 1 3.4 0l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.47.18-.9.53-.97 1.02z"/></svg><b>Chrome extension</b><span>Also works in Edge, Brave and Arc</span></div>
+      <div class="extpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.44 7.85c-.05.32.06.65.29.88l1.57 1.57c.47.47.7 1.09.7 1.7s-.23 1.24-.7 1.71l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.21c.45.17.86.5.93.97a.98.98 0 0 1-.28.84l-1.61 1.61a2.4 2.4 0 0 1-3.41 0l-1.57-1.57a1.03 1.03 0 0 0-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.47-.18.9-.53.97-1.02a1.03 1.03 0 0 0-.29-.88l-1.57-1.57a2.4 2.4 0 0 1 0-3.41L4.23 8.77c.24-.24.58-.35.92-.3.51.08.88.53 1.07 1.01a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.53a2.4 2.4 0 0 1 3.4 0l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.47.18-.9.53-.97 1.02z"/></svg><b>Chrome &amp; Firefox extension</b><span>Also works in Edge, Brave and Arc</span></div>
       <div class="label">Step 1 · Admit it</div>
       <h1 id="heroH1">Hi. I have <em>347</em> tabs open.</h1>
-      <p class="lede">Tab Rehab is a free Chrome extension for chronic tab hoarders. Close tabs without losing a thing: one tab at a time, with an undo for everything.</p>
+      <p class="lede">Tab Rehab is a free browser extension for chronic tab hoarders. Close tabs without losing a thing: one tab at a time, with an undo for everything.</p>
       <div class="ctas">
         <button type="button" class="btn btn-primary" data-download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          Add to Chrome. It's free
+          <span data-browser-label data-suffix=". It's free">Add to Chrome. It's free</span>
         </button>
         <a class="btn btn-line" href="#try">Try it first. No commitment.</a>
       </div>
+      <div class="otherb">Also on <a href="#" data-other-store>Firefox Add-ons</a></div>
       <div class="status" role="status" aria-live="polite" data-status></div>
       <div class="facts">Free · No account · No judgment · Nothing leaves your laptop</div>
     </div>
@@ -525,17 +531,17 @@ img { max-width: 100%; }
       <div class="side">
         <div class="label">Step 6 · Commit</div>
         <h2>One click. The hardest part is admitting it.</h2>
-        <p>Tab Rehab is on the Chrome Web Store. Free, no account, nothing leaves your laptop. Works in Chrome, Edge, Brave and Arc.</p>
-        <button type="button" class="btn btn-primary" data-download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          Add to Chrome
-        </button>
+        <p>Tab Rehab is on the Chrome Web Store and Firefox Add-ons. Free, no account, nothing leaves your laptop. Works in Chrome, Firefox, Edge, Brave and Arc.</p>
+        <div class="storebtns">
+          <a class="btn btn-primary" data-store="chrome" href="https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add to Chrome</a>
+          <a class="btn btn-firefox" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/tab-rehab/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add to Firefox</a>
+        </div>
         <div class="status" role="status" aria-live="polite" data-status></div>
       </div>
       <div>
         <ol class="steps">
-          <li><div><b>Open <a href="https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng" target="_blank" rel="noopener">Tab Rehab on the Chrome Web Store</a></b><span>In Edge, allow extensions from other stores when it asks. Brave and Arc just work.</span></div></li>
-          <li><div><b>Click "Add to Chrome"</b><span>It asks for the permissions listed in the privacy section above. That's all of them.</span></div></li>
+          <li><div><b>Open <a href="https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng" target="_blank" rel="noopener">Tab Rehab on the Chrome Web Store</a></b><span>Or <a href="https://addons.mozilla.org/firefox/addon/tab-rehab/" target="_blank" rel="noopener">Tab Rehab on Firefox Add-ons</a>. In Edge, allow extensions from other stores when it asks. Brave and Arc just work.</span></div></li>
+          <li><div><b>Click "Add to Chrome" (or "Add to Firefox")</b><span>It asks for the permissions listed in the privacy section above. That's all of them.</span></div></li>
           <li><div><b>Pin it and start</b><span>Click the puzzle icon, pin Tab Rehab, then click it or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</span></div></li>
         </ol>
         <div class="tips">
@@ -555,8 +561,8 @@ img { max-width: 100%; }
         <p>What we're building next, shaped by people who actually hoard tabs.</p>
       </div>
       <div class="next">
-        <div><span class="soon">soon</span><h3>Relapse alerts</h3><p>One gentle nudge when you start climbing back above your best. Never in quiet hours.</p></div>
-        <div><span class="soon">soon</span><h3>Hall of Shame</h3><p>Your longest-ignored tabs, ranked. And roasted.</p></div>
+        <div><span class="soon">soon</span><h3>Your triggers</h3><p>Which sites and moments create the tabs you never close. Monday mornings, probably.</p></div>
+        <div><span class="soon">soon</span><h3>Weekly check-in</h3><p>Like a sponsor meeting, minus the bad coffee. Three cards, once a week.</p></div>
         <div><span class="soon">soon</span><h3>Page previews</h3><p>See how a page looked before you decide its fate.</p></div>
         <div><span class="soon">soon</span><h3>Every profile</h3><p>Work and personal tabs in one view.</p></div>
         <div><span class="soon">soon</span><h3>Auto-backup</h3><p>Weekly, and before every big change.</p></div>
@@ -570,8 +576,9 @@ img { max-width: 100%; }
       <p>Add it, pin it, run your first Rehab session. Your tabs will still be there. Just fewer of them.</p>
       <button type="button" class="btn btn-primary" data-download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        Add to Chrome. It's free
+        <span data-browser-label data-suffix=". It's free">Add to Chrome. It's free</span>
       </button>
+      <div class="otherb">Also on <a href="#" data-other-store>Firefox Add-ons</a></div>
       <div class="status" role="status" aria-live="polite" data-status></div>
     </div>
   </section>
@@ -616,9 +623,17 @@ img { max-width: 100%; }
   const statuses = document.querySelectorAll('[data-status]');
   const say = (msg, kind) => statuses.forEach(s => { s.textContent = msg; s.className = 'status' + (kind ? ' ' + kind : ''); });
   const STORE = 'https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng';
+  const AMO = 'https://addons.mozilla.org/firefox/addon/tab-rehab/';
+  // Firefox visitors get the Firefox store first; everyone else Chrome. The other one is a small link.
+  const isFirefox = /firefox\//i.test(navigator.userAgent);
+  const main = isFirefox ? { url: AMO, name: 'Firefox', store: 'Firefox Add-ons' } : { url: STORE, name: 'Chrome', store: 'the Chrome Web Store' };
+  const other = isFirefox ? { url: STORE, label: 'the Chrome Web Store' } : { url: AMO, label: 'Firefox Add-ons' };
+  document.querySelectorAll('[data-browser-label]').forEach(e => { e.textContent = 'Add to ' + main.name + (e.dataset.suffix || ''); });
+  document.querySelectorAll('[data-browser-name]').forEach(e => { e.textContent = 'for ' + main.name; });
+  document.querySelectorAll('[data-other-store]').forEach(a => { a.href = other.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = other.label; });
   function download() {
-    window.open(STORE, '_blank', 'noopener');
-    say('Opening the Chrome Web Store. Click "Add to Chrome" and you\'re in.', 'ok');
+    window.open(main.url, '_blank', 'noopener');
+    say(`Opening ${main.store}. Click "Add to ${main.name}" and you're in.`, 'ok');
   }
   document.querySelectorAll('[data-download]').forEach(b => b.addEventListener('click', download));
 

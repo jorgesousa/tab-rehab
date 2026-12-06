@@ -32,7 +32,7 @@ People hoard tabs out of **fear of loss** and because **tabs act as a hidden to-
 - **Tab budget:** the badge is green at or under your budget, amber above it, red at twice or more.
 - Store listing, privacy policy page, screenshots and promo tiles (`store/`).
 
-**v0.4** (built, next store update):
+**v0.4** (live on the Chrome Web Store and, as the first Firefox release, on Firefox Add-ons since early December 2026):
 - **Relapse alerts** against **your best** (the lowest 14-day median of your daily lows, which only ever goes down), never against your "usual", so hoarding never becomes the new normal. Fires only when climbing past max(best + 15, budget + 1), at most once a day plus one "Later today" retry. Quiet hours, all-weekend quiet, pause, preview.
 - **Recovery cards 3 and 5:** "Did I do the things I kept tabs open for?" (to-dos done and overdue) and "What's still hiding?" (parked graveyard older than 30 days: Let them go, or Save as bookmarks first).
 - **Hall of Shame** at the top of Stale: the 5 longest-ignored tabs, ranked, each with a roast by category (courses, shopping, travel, video, docs, articles). Read it, Park or Let it go; dethroning #1 gets a toast.

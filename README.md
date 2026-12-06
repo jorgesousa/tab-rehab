@@ -2,11 +2,11 @@
 
 **Hi. I have 347 tabs open.**
 
-Tab Rehab is a free Chrome extension for chronic tab hoarders. It helps you close tabs without losing anything: one tab at a time, with an undo for everything. It also works in Edge, Brave and Arc.
+Tab Rehab is a free browser extension for chronic tab hoarders, for Chrome and Firefox. It helps you close tabs without losing anything: one tab at a time, with an undo for everything. It also works in Edge, Brave and Arc.
 
 ![Tab Rehab dashboard: open tabs grouped by site](docs/shot-open-tabs.jpg)
 
-**Website:** https://jorgesousa.github.io/tab-rehab/ · **[Chrome Web Store](https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng)**
+**Website:** https://jorgesousa.github.io/tab-rehab/ · **[Chrome Web Store](https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng)** · **[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tab-rehab/)**
 
 ## Why
 
@@ -27,7 +27,7 @@ People don't keep hundreds of tabs open because of clutter. They keep them becau
 - **Recovery:** are you getting better, was it safe to let go, did you do the things you kept tabs open for, and what's still hiding in your parked lists.
 - **Relapse alerts:** one gentle nudge when you start climbing back above your best. Quiet hours, weekends off, pause any time.
 - **Windows:** spot lonely and forgotten windows and merge them into one, with undo.
-- **Firefox too:** the same code builds for Firefox (`./build.sh` makes both zips).
+- **Chrome and Firefox:** the same code ships to both stores (`./build.sh` makes both zips).
 - **No silent waits:** closing or parking a big batch shows a progress bar, so you know it's working.
 - **Park & restore:** save tabs to named lists and restore them later, back in their original windows.
 - **Snooze:** close a tab now and have it reopen tonight, tomorrow, at the weekend or next Monday.
@@ -39,7 +39,7 @@ People don't keep hundreds of tabs open because of clutter. They keep them becau
 
 ## Install
 
-**[Add Tab Rehab to Chrome](https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng)** from the Chrome Web Store. Free, no account. Then pin the icon and click it, or press `Alt`+`Shift`+`T`.
+**[Add Tab Rehab to Chrome](https://chromewebstore.google.com/detail/tab-rehab/kpgiifcpbgcomjpnkgpbgkgdebfjkfng)** from the Chrome Web Store, or **[add it to Firefox](https://addons.mozilla.org/firefox/addon/tab-rehab/)** from Firefox Add-ons. Free, no account. Then pin the icon and click it, or press `Alt`+`Shift`+`T`.
 
 It also installs from the Chrome Web Store in Edge, Brave and Arc. Using several Chrome profiles? Install it in each one: Chrome keeps profiles separate. Updates arrive automatically.
 
@@ -66,7 +66,7 @@ Nothing leaves your laptop. No accounts, no servers, no analytics, no tracking. 
 ```
 extension/   the Chrome extension (Manifest V3, plain HTML/CSS/JS, no build step)
 docs/        the website, served by GitHub Pages
-store/       Chrome Web Store listing text and images
+store/       Chrome Web Store and Firefox Add-ons listing text and images
 ROADMAP.md   research, decisions and what's coming next
 ```
 
