@@ -54,7 +54,8 @@ People hoard tabs out of **fear of loss** and because **tabs act as a hidden to-
 3. **Auto-backup:** weekly export to Downloads, plus optional sync via chrome.storage.sync or Google Drive.
 4. **The rest of Recovery:** question 4 (triggers), milestones, and the weekly check-in (below).
 5. **Repeat offenders (suggested on Reddit):** snoozed tabs keep their history. Today a snoozed tab comes back as a fresh tab and its Hall of Shame clock starts over, so snoozing forever is a loophole. Remember the original "last seen" and the snooze count across reopenings, show "snoozed 3 times, ignored for 41 days in total", and give repeat offenders their own place in the Hall of Shame.
-6. **More anti-accumulation ideas:** trend nudge ("+25 tabs since Monday"), end-of-day check-in, "one in, one out" mode above the budget.
+6. **Phone tabs on your desktop (to investigate, suggested on Reddit):** Chrome on phones has no extensions, but desktop Chrome can list tabs open on other synced devices (`chrome.sessions.getDevices`, needs the "sessions" permission). Show the phone's tabs in the dashboard and let people turn the ones worth keeping into reading to-dos or bookmarks. Limits to check first: extensions can't close tabs on another device, how many remote tabs Chrome actually returns (someone has 3,000+), and whether Firefox has an equivalent.
+7. **More anti-accumulation ideas:** trend nudge ("+25 tabs since Monday"), end-of-day check-in, "one in, one out" mode above the budget.
 
 ## Recovery: personal analytics in the rehab spirit
 
