@@ -53,7 +53,8 @@ People hoard tabs out of **fear of loss** and because **tabs act as a hidden to-
 2. **One view across all Chrome profiles.** Not possible with the extension alone. Best route: a small companion desktop app ("bridge") that each profile's extension talks to via Chrome native messaging. The app merges all profiles into one view (labelled Work / Personal) and sends actions back to the right profile. Data stays on the laptop. Alternative (read-only, not live): read Chrome's session files on disk.
 3. **Auto-backup:** weekly export to Downloads, plus optional sync via chrome.storage.sync or Google Drive.
 4. **The rest of Recovery:** question 4 (triggers), milestones, and the weekly check-in (below).
-5. **More anti-accumulation ideas:** trend nudge ("+25 tabs since Monday"), end-of-day check-in, "one in, one out" mode above the budget.
+5. **Repeat offenders (suggested on Reddit):** snoozed tabs keep their history. Today a snoozed tab comes back as a fresh tab and its Hall of Shame clock starts over, so snoozing forever is a loophole. Remember the original "last seen" and the snooze count across reopenings, show "snoozed 3 times, ignored for 41 days in total", and give repeat offenders their own place in the Hall of Shame.
+6. **More anti-accumulation ideas:** trend nudge ("+25 tabs since Monday"), end-of-day check-in, "one in, one out" mode above the budget.
 
 ## Recovery: personal analytics in the rehab spirit
 
